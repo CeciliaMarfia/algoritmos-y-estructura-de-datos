@@ -5,7 +5,7 @@ Material de estudio y resolución de los trabajos prácticos de Algoritmos y Est
 ## Estructura
 
 - `teoria/`: material de las clases teóricas.
-- `practica/tp1` a `tp5/`: enunciados y resoluciones: listas, árboles binarios y generales, análisis de algoritmos y grafos.
+- `practica/tp1` a `tp5/`: enunciados: listas, árboles binarios y generales, análisis de algoritmos y grafos.
 - `practica/ejercitacion-teorica/`: ejercitación de análisis de algoritmos, árboles, heap y grafos.
 - `practica/src-ayed/`: proyecto de Eclipse con las resoluciones de las prácticas, ordenadas por trabajo práctico y ejercicio.
 - `practica/ejercicios-resueltos`: ejercicios de grafos y árboles resueltos en Java.
