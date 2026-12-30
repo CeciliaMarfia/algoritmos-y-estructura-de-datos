@@ -1,0 +1,740 @@
+
+public void imprimirCaminos(Graph<T> grafo, T origen, T destino) {
+    List<T> camino = new ArrayList<>();
+    if((grafo !=null) && (!grafo.isEmpty())){
+        Vertex<T> vOrigen = grafo.search(origen);
+        if(vOrigen != null){
+            Vertex<T> vDestino = grafo.search(destino);
+            if(vDestino != null){
+                boolean[] marca = new boolean[grafo.getSize()];
+                dfs(vOrigen, grafo, marca, camino,vDestino);
+            }
+        }
+    }
+}
+
+
+private void dfs(Vertex<T> vActual, Graph<T> grafo, boolean[] marca, List<T> camino, Vertex<T> vDestino) {
+   marca[vActual.getPosition()] = true;
+   camino.add(vActual.getData());
+   if(vActual == vDestino){
+        System.out.println(camino);
+   }else{
+        for (Edge<T> arista : grafo.getEdges(vActual)) {//Los adyacentes se los pedís al grafo, no al vértice
+            Vertex<T> ady = arista.getTarget();
+            if(!marca[ady.getPosition()]){
+                dfs(ady, grafo, marca, camino, vDestino);
+            }
+        }
+   }
+     marcas[vActual.getPosition()] = true;
+     camino.remove(camino.size() - 1);
+}
+
+//-------------------------------------------
+public class Mapa {
+    private Graph<String> mapaCiudades;
+
+    public List<String> devolverCamino(String ciudad1, String ciudad2) {
+        List<String> camino = new ArrayList<>();
+        if (mapaCiudades != null && !mapaCiudades.isEmpty()) {
+            Vertex<String> vCiudad1 = mapaCiudades.search(ciudad1);
+            if (vCiudad1 != null) {
+                Vertex<String> vCiudad2 = mapaCiudades.search(ciudad2);
+                if (vCiudad2 != null) {
+                    boolean[] marca = new boolean[mapaCiudades.getSize()];
+                    dfs(vCiudad1, mapaCiudades, marca, camino, vCiudad2);  
+                
+                }
+            }
+        }
+        return camino;
+    }
+
+    private boolean dfs(Vertex<String> actual, Graph<String> mapaCiudades, boolean [] marca, List<String>camino, Vertex<String> destino) {
+        boolean encontre = false;
+        marca[actual.getPosition()] = true;
+        camino.add(actual.getData());
+        if (actual == destino) {
+            encontre = true;
+        } else {
+            for (Edge<String> arista : mapaCiudades.getEdges(actual)) {
+                Vertex<String> adyacente = arista.getTarget();
+                if (!marca[adyacente.getPosition()]&& (!encontre)) 
+                    encontre = dfs(adyacente, mapaCiudades, marca, camino, destino); //esto es lo mas importante, por que?
+            }
+        }
+        if (!encontre) {
+             marca[actual.getPosition()] = false;
+            camino.remove(camino.size() - 1);
+        }
+        return encontre;      
+    }
+}
+//-------------------------------------------
+//opc.1:
+public class Mapa {
+    private Graph<String> mapaCiudades;
+
+    public List<String> devolverCaminoExceptuando(String ciudad1, String ciudad2, List<String> ciudades) {
+        List<String> camino = new ArrayList<>();
+        if (mapaCiudades != null && !mapaCiudades.isEmpty() && !ciudades.contains(ciudad1)) {
+            Vertex<String> vCiudad1 = mapaCiudades.search(ciudad1);
+            if (vCiudad1 != null) {
+                Vertex<String> vCiudad2 = mapaCiudades.search(ciudad2);
+                if (vCiudad2 != null) {
+                    boolean[] marca = new boolean[mapaCiudades.getSize()];
+                    dfs(vCiudad1, mapaCiudades, marca, camino, vCiudad2, ciudades);
+                }
+            }
+        }
+        return camino;
+    }
+
+    private boolean dfs(Vertex<String> actual, Graph<String> grafo, boolean[] marca,
+                        List<String> camino, Vertex<String> destino, List<String> ciudades) {
+        boolean encontre = false;
+        marca[actual.getPosition()] = true;
+        camino.add(actual.getData());
+        if (actual == destino) {
+            encontre = true;
+        } else {
+            for (Edge<String> arista : grafo.getEdges(actual)) {
+                Vertex<String> adyacente = arista.getTarget();
+                if (!marca[adyacente.getPosition()] && !encontre
+                        && !ciudades.contains(adyacente.getData())) {
+                    encontre = dfs(adyacente, grafo, marca, camino, destino, ciudades);
+                }
+            }
+        }
+        if (!encontre) {
+            marca[actual.getPosition()] = false;
+            camino.remove(camino.size() - 1);
+        }
+        return encontre;
+    }
+}
+
+//opc.2:
+
+public List<String> devolverCaminoExceptuando(String ciudad1, String ciudad2, List<String> ciudades) {
+    List<String> camino = new ArrayList<>();
+    if (mapaCiudades != null && !mapaCiudades.isEmpty() && !ciudades.contains(ciudad1)) {   // ← mapaCiudades + caso borde origen
+        Vertex<String> vOrigen = mapaCiudades.search(ciudad1);
+        if (vOrigen != null) {
+            Vertex<String> vDestino = mapaCiudades.search(ciudad2);
+            if (vDestino != null) {
+                boolean[] marca = new boolean[mapaCiudades.getSize()];               // ← mapaCiudades
+                for (String nombre : ciudades) {
+                    Vertex<String> vExcluida = mapaCiudades.search(nombre);          // ← nombre → vértice
+                    if (vExcluida != null) {                                         // ← por si no existe en el grafo
+                        marca[vExcluida.getPosition()] = true;                       // ← la marco como "ya visitada"
+                    }
+                }
+                dfs(vOrigen, mapaCiudades, marca, camino, vDestino);                 // privado del 3.1, sin cambios
+            }
+        }
+    }
+    return camino;
+}
+
+
+private void dfs(Vertex<T> vActual, Graph<T> grafo, boolean[] marca, List<T> camino, Vertex<T> vDestino) {
+   marca[vActual.getPosition()] = true;
+   camino.add(vActual.getData());
+   if(vActual == vDestino){
+        System.out.println(camino);
+   }else{
+        for (Edge<T> arista : grafo.getEdges(vActual)) {//Los adyacentes se los pedís al grafo, no al vértice
+            Vertex<T> ady = arista.getTarget();
+            if(!marca[ady.getPosition()]){
+                dfs(ady, grafo, marca, camino, vDestino);
+            }
+        }
+   }
+     marca[vActual.getPosition()] = true;
+     camino.remove(camino.size() - 1);
+}
+//-------------------------------------------
+//caperucita
+public class BuscadorDeCaminos {
+    private Graph<String> bosque;
+
+    public List<List<String>> recorridosMasSeguro() {
+       List<List<String>> caminos = new ArrayList<>();
+       if (bosque != null && !bosque.isEmpty()) {
+            Vertex<String> vCaperucita = bosque.search("Casa Caperucita");
+            if (vCaperucita != null) {
+                Vertex<String> vAbuelita = bosque.search("Casa Abuelita");
+                if (vAbuelita != null) {
+                    boolean[] marca = new boolean[bosque.getSize()];
+                    List<String> caminoActual = new ArrayList<>();
+                    dfs(vCaperucita, bosque, marca, caminoActual, vAbuelita, caminos);
+                }
+            }
+       } return caminos;
+    }
+
+    private void dfs(Vertex<String> actual, Graph<String> bosque, boolean[] marca, List<String> caminoActual, Vertex<String> destino, List<List<String>> caminos) {
+        marca[actual.getPosition()] = true;
+        caminoActual.add(actual.getData());
+        if (actual == destino) {
+            caminos.add(new ArrayList<>(caminoActual));
+        } else {
+            for (Edge<String> arista : bosque.getEdges(actual)) {
+                Vertex<String> ady = arista.getTarget();
+                if ((!marca[ady.getPosition()]) && (arista.getWeight() < 5)) {
+                    dfs(ady, bosque, marca, caminoActual, destino, caminos);
+                }
+            }
+        }
+        marca[actual.getPosition()] = false;
+        caminoActual.remove(caminoActual.size() - 1);
+    }
+//-------------------------------------------
+//3.3
+
+public List<String> caminoMasCorto(String ciudad1, String ciudad2) { 
+    ResultadoCamino caminoMejor = new ResultadoCamino(Integer.MAX_VALUE, new ArrayList<>());
+    if (mapaCiudades != null && !mapaCiudades.isEmpty()) {
+        Vertex<String> vCiudad1 = mapaCiudades.search(ciudad1);
+        if (vCiudad1 != null) {
+            Vertex<String> vCiudad2 = mapaCiudades.search(ciudad2);
+            if (vCiudad2 != null) {
+                boolean[] marca = new boolean[mapaCiudades.getSize()];
+                List<String> caminoActual = new ArrayList<>();
+                dfs(vCiudad1, vCiudad2, mapaCiudades, marca, caminoActual, 0, caminoMejor);
+
+            }
+        }
+    }
+    return caminoMejor.getCamino();
+}
+
+private void dfs(Vertex<String> actual, Vertex<String> destino, Graph<String> grafo,
+                 boolean[] marca, List<String> caminoActual, int costo, ResultadoCamino caminoMejor) {
+    marca[actual.getPosition()] = true;
+    caminoActual.add(actual.getData());
+    if (actual == destino) {
+        caminoMejor.setCamino(new ArrayList<>(caminoActual));
+        caminoMejor.setCosto(costo);
+    } else {
+        for (Edge<String> arista : grafo.getEdges(actual)) {
+            Vertex<String> adyacente = arista.getTarget();
+            if (!marca[adyacente.getPosition()]
+                    && costo + arista.getWeight() < caminoMejor.getCosto()) {
+                dfs(adyacente, destino, grafo, marca, caminoActual, costo + arista.getWeight(), caminoMejor);
+            }
+        }
+    }
+    marca[actual.getPosition()] = false;
+    caminoActual.remove(caminoActual.size() - 1);
+}
+//-------------------------------------------
+public class Ejercicio34{
+    private Graph<String> grafo;
+
+    public List<String> caminoSinCargarCombustible(String ciudad1, String ciudad2, int tanqueAuto){
+        List<String> camino = new ArrayList<>();
+        if((grafo !=null) && (!grafo.isEmpty())){
+            Vertex<String> origen = grafo.search(ciudad1);
+            if(origen !=null) {
+                Vertex<String> destino = grafo.search(ciudad2);
+                if(destino !=null) {
+                    boolean [] marcas = new boolean [grafo.getSize()];
+                    dfs(origen, grafo, marcas, destino, camino, 0 , tanqueAuto);
+                }
+            }
+        }
+            return camino;
+        }
+
+        private boolean dfs(Vertex<String> actual, Graph<String> grafo, boolean [] marcas, Vertex<String> destino,List<String> camino, int combustibleActual , int tanqueAuto){
+            boolean encontre = false;
+            marcas[actual.getPosition()] = true;
+            camino.add(actual.getData());
+            if(actual == destino){
+                encontre = true;
+            }else{
+                for(Edge<String> arista: grafo.getEdges(actual)){
+                    Vertex<String>  ady = arista.getTarget();
+                    if(!marcas[ady.getPosition()] && !encontre && (combustibleActual+arista.getWeight()<=tanqueAuto)){
+                        encontre = dfs(ady, grafo, marcas, destino, camino, combustibleActual+arista.getWeight(), tanqueAuto);
+                    }
+                }
+            }
+            if(!encontre){
+                marcas[actual.getPosition()]=false;
+                camino.remove(camino.size()-1);
+            }
+            return encontre;
+        }
+}
+
+//-------------------------------------------
+public List<String> paseoEnBici(Graph<String> lugares, String destino, int maxTiempo, List<String> lugaresRestringidos) {
+    List<String> camino = new ArrayList<>();
+    if((lugares !=null) && (!lugares.isEmpty()) && (!lugaresRestringidos.contains("Ayuntamiento"))){
+        Vertex<String> vOrigen = lugares.search("Ayuntamiento");
+        if(vOrigen != null){
+            Vertex<String> vDestino = lugares.search(destino);
+            if(vDestino != null){
+                boolean[] marca = new boolean[lugares.getSize()];
+                dfs(vOrigen, lugares, marca, camino,vDestino,0, maxTiempo, lugaresRestringidos);
+            }
+        }
+    }
+    return camino;
+}
+
+
+private boolean dfs(Vertex<String> vActual, Graph<String> grafo, boolean[] marca, List<String> camino, Vertex<String> vDestino, int tiempoActual, int maxTiempo, List<String> lugaresRestringidos) {
+   boolean encontre = false;
+   marca[vActual.getPosition()] = true;
+   camino.add(vActual.getData());
+   if(vActual == vDestino){
+        encontre = true;
+   }else{
+        for (Edge<String> arista : grafo.getEdges(vActual)) {
+            Vertex<String> ady = arista.getTarget();
+            if(!marca[ady.getPosition()]&&(!encontre)&& (tiempoActual+arista.getWeight()<=maxTiempo)&&(!lugaresRestringidos.contains(ady.getData()))){
+                encontre = dfs(ady, grafo, marca, camino, vDestino, tiempoActual + arista.getWeight(), maxTiempo, lugaresRestringidos);
+            }
+        }
+   }
+   if(!encontre){
+        marca[vActual.getPosition()] = false;
+        camino.remove(camino.size() - 1);
+   }
+   return encontre;
+
+}
+//-------------------------------------------
+Ejercicio 3.5
+public class ResultadoCamino{
+    private List<String> camino;
+    private int cargas;
+
+    public ResultadoCamino(int cargas, List<String> camino){
+        this.cargas = cargas;
+        this.camino = camino;
+    }
+    // setter y getters necesarios
+}
+
+public class Mapa {
+    private Graph<String> mapaCiudades;
+    
+    public List<String> caminoConMenorCargaDeCombustible (String ciudad1, String ciudad2, int tanqueAuto){
+        ResultadoCamino mejor = new ResultadoCamino(Integer.MAX_VALUE, new ArrayList<>());
+        if((mapaCiudades !=null) && (!mapaCiudades.isEmpty())){
+            Vertex<String> vOrigen = mapaCiudades.search(ciudad1);
+            if(vOrigen != null){
+                Vertex<String> vDestino = mapaCiudades.search(ciudad2);
+                if(vDestino != null){
+                    boolean[] marca = new boolean[mapaCiudades.getSize()];
+                    
+                    List<String> caminoActual = new ArrayList<>();
+                   dfs(vOrigen, mapaCiudades, marca, vDestino, caminoActual, mejor, tanqueAuto, 0, tanqueAuto);
+                }
+            }
+        }
+        return mejor.getCamino();
+    }
+
+    private void dfs(Vertex<String> vActual, Graph<String> grafo, boolean[] marca, Vertex<String> destino,
+                 List<String> caminoActual, ResultadoCamino mejor, int combustible, int cargas, int tanqueAuto) {
+    marca[vActual.getPosition()] = true;
+    caminoActual.add(vActual.getData());
+    if (vActual == destino) {
+        if (cargas < mejor.getCargas()) {
+            mejor.setCargas(cargas);
+            mejor.setCamino(new ArrayList<>(caminoActual));
+        }                                   
+    } else {                                
+        for (Edge<String> arista : grafo.getEdges(vActual)) {
+            Vertex<String> ady = arista.getTarget();
+            if (!marca[ady.getPosition()] && arista.getWeight() <= tanqueAuto) {
+                if (combustible >= arista.getWeight()) {
+                    // NO cargo
+                    dfs(ady, grafo, marca, destino, caminoActual, mejor,
+                        combustible - arista.getWeight(), cargas, tanqueAuto);
+                } else {
+                    // CARGO
+                    dfs(ady, grafo, marca, destino, caminoActual, mejor,
+                        tanqueAuto - arista.getWeight(), cargas + 1, tanqueAuto);
+                }
+            }                               
+        }                                   
+    }                                      
+    marca[vActual.getPosition()] = false;   
+    caminoActual.remove(caminoActual.size() - 1);
+}
+//-------------------------------------------
+//Extra 1
+public class Ciudad {
+    private String nombre;
+    private int fase;
+
+    public Ciudad(String nombre, int fase) {
+        this.nombre = nombre;
+        this.fase = fase;
+    }
+
+    //getters y setter adecuados
+}
+public List<String> resolver(Graph <Ciudad> ciudades, String origen, String destino){
+    List<String> camino = new ArrayList<>();
+    if((ciudades !=null) && (!ciudades.isEmpty())){
+        Vertex<Ciudad> vOrigen = buscar(ciudades, origen);
+        if (vOrigen != null && vOrigen.getData().getFase() != 1) {
+            Vertex<Ciudad> vDestino = buscar(ciudades, destino);
+            if (vDestino != null && vDestino.getData().getFase() != 1) {
+                boolean[] marca = new boolean[ciudades.getSize()];
+                dfs(vOrigen, ciudades, marca, camino,vDestino);
+            }
+        }
+    }
+    return camino;
+}
+
+private Vertex<Ciudad> buscar(Graph<Ciudad> grafo, String nombre) {
+    for (Vertex<Ciudad> vertice : grafo.getVertices()) {
+        if (vertice.getData().getNombre().equals(nombre)) {
+            return vertice;
+        }
+    }
+    return null;
+}
+
+private boolean dfs(Vertex<Ciudad> actual, Graph<Ciudad> grafo, boolean[] marca, List<String> camino, Vertex<Ciudad> vDestino) {
+    boolean encontre = false;
+    marca[actual.getPosition()] = true;
+    camino.add(actual.getData().getNombre());
+    if (actual == vDestino) {
+        return encontre = true;
+    } else {
+        for (Edge<Ciudad> arista : grafo.getEdges(actual)) {
+            Vertex<Ciudad> ady = arista.getTarget();
+            if (!marca[ady.getPosition()]&& (!encontre) && ady.getData().getFase() != 1) {
+                encontre = dfs(ady, grafo, marca, camino, vDestino);
+            }
+        }
+    }
+        if (!encontre) {
+        marca[actual.getPosition()] = false;
+        camino.remove(camino.size() - 1);
+        }
+        return encontre;
+}
+
+//parcial flotante
+public class ParcialGrafos {
+    
+    public List<String> caminoMasCorto (Graph<String> bosque){
+        List<String>  caminoMin = new ArrayList<>());
+        if((bosque !=null) && (!bosque.isEmpty())){
+             boolean[] marca = new boolean[bosque.getSize()];
+             Vertex<String> vOrigen = bosque.search(ciudad1);
+             Vertex<String> vDestino = bosque.search(ciudad2);
+             List<String> caminoActual = new ArrayList<>();
+            dfs(vOrigen, bosque, marca, vDestino, caminoActual, caminoMin, 0);
+                
+            }
+        return caminoMin;
+    }
+
+    private void dfs(Vertex<String> vActual, Graph<String> grafo, boolean[] marca, Vertex<String> destino,
+                 List<String> caminoActual, List<String> caminoMin, int total) {
+    marca[vActual.getPosition()] = true;
+    caminoActual.add(vActual.getData());
+    if (vActual == destino) {
+        if (total < min()) {
+            caminoMin.clear();
+            caminoMin.addAll(caminoActual);
+        }
+    } else {
+        min = Integer.MAX_VALUE;
+        for (Edge<String> arista : grafo.getEdges(vActual)) {
+            Vertex<String> ady = arista.getTarget();
+            if (!marca[ady.getPosition()] && (arista.getWeight() +total < min) &&(ady.getData().contains("Maldito"))) {
+                    dfs(ady, grafo, marca, destino, caminoActual, caminoMin,total + arista.getWeight());
+                }
+            }                               
+        }                                   
+    }                                      
+    marca[vActual.getPosition()] = false;   
+    caminoActual.remove(caminoActual.size() - 1);
+}
+```
+public class Resultado{
+    private int max;
+
+    public  Resultado(){
+        this.max = Integer.MAX_VALUE;
+    }
+
+    // getter y setter de max
+}
+
+public class Estadio{
+    private String nombre;
+    private boolean vip;
+
+    public  Estadio(String nombre, boolean vip){
+        this.nombre = nombre;
+        this.vip = vip;
+    }
+
+    //getter y setter de nombre y vip
+
+    public boolean isVip() {
+        return vip;
+    }
+
+}
+public class ParcialGrafos {
+    
+   public int estadiosVIP(Graph<Estadio> estadios, String origen, String destino) {   // ← 1
+    Resultado resultado = new Resultado(-1);
+    if ((estadios != null) && (!estadios.isEmpty())) {
+        Vertex<Estadio> vOrigen = search(estadios, origen);                        // ← 2
+        if (vOrigen != null) {
+            Vertex<Estadio> vDestino = search(estadios, destino);                  // ← 2
+            if (vDestino != null) {
+                boolean[] marca = new boolean[estadios.getSize()];
+                int inicial = 0;                                                    // ← 3
+                if (vOrigen.getData().isVip()) {
+                    inicial = 1;
+                }
+                dfs(vOrigen, estadios, marca, vDestino, resultado, inicial);
+            }
+        }
+    }
+    return resultado.getMax();                                                      // ← 4
+}
+
+    private Vertex<Estadio> search(Graph<Estadio> grafo, String nombre) {
+        for (Vertex<Estadio> vertice : grafo.getVertices()) {
+            if (vertice.getData().getNombre().equals(nombre)) {
+                return vertice;
+            }
+        }
+        return null;
+    }
+
+    private void dfs(Vertex<Estadio> vActual, Graph<Estadio> grafo, boolean[] marca, Vertex<Estadio> destino,
+                  Resultado resultado, int total) {
+    marca[vActual.getPosition()] = true;
+    if (vActual == destino) {
+        if (total > resultado.getMax()) {
+            resultado.setMax(total);
+        }
+    } else {
+        for (Edge<Estadio> arista : grafo.getEdges(vActual)) {
+            Vertex<Estadio> ady = arista.getTarget();
+            if (!marca[ady.getPosition()]) {
+                    if (ady.getData().isVip()) {
+                        dfs(ady, grafo, marca, destino,resultado, total + 1);
+                    } else {
+                         dfs(ady, grafo, marca, destino,resultado, total);
+                    }
+                }
+            }                               
+        }                                   
+                                          
+    marca[vActual.getPosition()] = false;   
+    }
+} 
+    //
+    public List<String> rutaConCifrado(Graph<String> red, String origen, String destino) {
+    List<String> camino = new ArrayList<>();
+    if((lugares !=null) && (!lugares.isEmpty()) 
+        Vertex<String> vOrigen = lugares.search(origen);
+        if(vOrigen != null){
+            Vertex<String> vDestino = lugares.search(destino);
+            if(vDestino != null){
+                boolean modo = true;
+                boolean[] marca = new boolean[lugares.getSize()];
+                dfs(vOrigen, lugares, marca, camino,vDestino, modo);
+            }
+        }
+    }
+    return camino;
+}
+
+
+private boolean dfs(Vertex<String> vActual, Graph<String> grafo, boolean[] marca, List<String> camino, Vertex<String> vDestino, boolean modo) {
+   boolean encontre = false;
+   marca[vActual.getPosition()] = true;
+   camino.add(vActual.getData());
+   if(vActual == vDestino){
+        encontre = true;
+   }else{
+        for (Edge<String> arista : grafo.getEdges(vActual)) {
+            Vertex<String> ady = arista.getTarget();
+            if(!marca[ady.getPosition()]&&(!encontre){
+                if(arista.getWeight() % mod 2 == 0) == modo {
+                encontre = dfs(ady, grafo, marca, camino, vDestino, !modo);
+            }
+        }
+   }
+   if(!encontre){
+        marca[vActual.getPosition()] = false;
+        camino.remove(camino.size() - 1);
+   }
+   return encontre;
+
+}
+
+ //
+    public List<String> rutaConCifrado(Graph<String> red, String destino) {
+    List<String> camino = new ArrayList<>();
+    if((lugares !=null) && (!lugares.isEmpty()) 
+        Vertex<String> vOrigen = lugares.search("NodoOrigen");
+        if(vOrigen != null){
+            Vertex<String> vDestino = lugares.search(destino);
+            if(vDestino != null){
+                boolean modo = false;
+                boolean[] marca = new boolean[lugares.getSize()];
+                dfs(vOrigen, lugares, marca, camino,vDestino, modo);
+            }
+        }
+    }
+    return camino;
+}
+
+
+private boolean dfs(Vertex<String> vActual, Graph<String> grafo, boolean[] marca, List<String> camino, Vertex<String> vDestino, boolean modo) {
+   boolean encontre = false;
+   marca[vActual.getPosition()] = true;
+   camino.add(vActual.getData());
+   if(vActual == vDestino){
+        encontre = true;
+   }else{
+        for (Edge<String> arista : grafo.getEdges(vActual)) {
+            Vertex<String> ady = arista.getTarget();
+            esPar = arista.getWeight() % 2 == 0;
+            if(!marca[ady.getPosition()]&&(!encontre){
+                if(esPar == modo || (esPar && !modo)){
+                encontre = dfs(ady, grafo, marca, camino, vDestino, !modo);
+            }
+        }
+   }
+   if(!encontre){
+        marca[vActual.getPosition()] = false;
+        camino.remove(camino.size() - 1);
+   }
+   return encontre;
+
+}
+
+
+//---------------------------
+public class Sucursal {
+    private String nombre;
+    private int paqDespachAutosuficiente;
+
+    public Sucursal(String nombre, int paqDespachAutosuficiente) {
+        this.nombre = nombre;
+        this.paqDespachAutosuficiente = paqDespachAutosuficiente;
+    }
+//getters y setterseturn false; // Otros tipos de paquetes no están implementados
+    }
+
+public class ParcialArboles {
+
+    public static List<String> sucursalesAutosuficientes(GeneralTree<Sucursal> arbol) {
+        List<String> res = new ArrayList<>();
+        if (arbol != null && !arbol.isEmpty()) {
+                auxiliar(arbol, res);     
+        }
+        return res;
+    }
+
+    private static int auxiliar(GeneralTree<Sucursal> arbol, List<String> res) {
+        int sumaDes = 0;
+        for (GeneralTree<Sucursal> hijo : arbol.getChildren()) {
+            sumaDes += auxiliar(hijo, res);
+        }
+            if (arbol.isLeaf() || sumaDes < arbol.getData().getpaqDespachAutosuficiente()) {
+                res.add(arbol.getData().getNombre());
+            }
+            return sumaDes + arbol.getData().getpaqDespachAutosuficiente();
+        }
+    }
+//---------------------------
+public class Habitacion {
+    private String nombre;
+    private int cantFantasmas;
+
+    public Habitacion(String nombre, int cantFantasmas) {
+        this.nombre = nombre;
+        this.cantFantasmas = cantFantasmas;
+    }
+//getters y setters
+}
+
+public class ParcialArboles {
+
+    public static List<String> sucursalesAutosuficientes(GeneralTree<Habitacion> arbol) {
+        List<String> res = new ArrayList<>();
+        if (arbol != null && !arbol.isEmpty()) {
+                auxiliar(arbol, res, Integer.MAX_VALUE);     
+        }
+        return res;
+    }
+
+    private static int auxiliar(GeneralTree<Habitacion> arbol, List<String> res, int datoPadre) {
+        int sumaDes = 0;
+        for (GeneralTree<Habitacion> hijo : arbol.getChildren()) {
+            sumaDes += auxiliar(hijo, res, arbol.getData().getCantFantasmas());
+        }
+        if (!arbol.isLeaf() && arbol.getData().getCantFantasmas() > datoPadre && arbol.getData().getCantFantasmas() < sumaDes){
+            res.add(arbol.getData().getNombre());
+        }
+        return  arbol.getData().getCantFantasmas();
+        
+    }
+
+
+
+    yo lo tengo asi
+
+public class ParcialArboles {
+
+    public static List<Integer> caminoSignoAlternante(GeneralTree<Integer> arbol) {
+        List<Integer> mejor = new ArrayList<>();
+        if (arbol != null && !arbol.isEmpty()) {
+            List<Integer> caminoActual = new ArrayList<>();
+            auxiliar(arbol, caminoActual, mejor, 0, Integer.MIN_VALUE);
+        }
+        return mejor;
+    }
+
+    private static int auxiliar(GeneralTree<Integer> arbol, List<Integer> caminoActual,
+                                List<Integer> mejor, int suma, int max) {
+        caminoActual.add(arbol.getData());
+        suma += arbol.getData();
+
+        if (arbol.isLeaf()) {
+           int suma = 0;
+           for(GeneralTree<Integer> hijo : arbol.getChildren())
+                  total+=hijo.getData();
+            if (suma > max) {
+                max = suma;
+                mejor.clear();
+                mejor.addAll(caminoActual);
+            }
+        } else {
+           
+            for (GeneralTree<Integer> hijo : arbol.getChildren()) {
+                if ((hijo.getData() > 0) != (arbol.getData() > 0)) {
+                    max = auxiliar(hijo, caminoActual, mejor, suma, max);
+                }
+            }
+        }
+        caminoActual.remove(caminoActual.size() - 1);
+        return max;
+    }
+}
