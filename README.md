@@ -9,6 +9,7 @@ Material de estudio y resolución de los trabajos prácticos de Algoritmos y Est
 - `practica/ejercitacion-teorica/`: ejercitación de análisis de algoritmos, árboles, heap y grafos.
 - `practica/src-ayed/`: proyectos de Eclipse con el código de las prácticas, uno por cursada (el más reciente es `ayed-2026`).
 - `practica/ejercicios-resueltos`: ejercicios de grafos y árboles resueltos en Java.
+- `resumenes/`: apuntes propios de la materia.
 - `parciales/`: enunciados de parciales de grafos, de 2022 a 2026.
 - `libroyrecursos/`: libro de la cátedra y sinopsis de estructuras.
 
