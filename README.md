@@ -10,7 +10,7 @@ Material de estudio y resolución de los trabajos prácticos de Algoritmos y Est
 - `practica/src-ayed/`: proyecto de Eclipse con las resoluciones de las prácticas, ordenadas por trabajo práctico y ejercicio.
 - `practica/ejercicios-resueltos`: ejercicios de grafos y árboles resueltos en Java.
 - `resumenes/`: apuntes propios de la materia, más una guía de árboles y un checklist de grafos armados con ayuda de Claude.
-- `parciales/`: enunciados de parciales de grafos, de 2022 a 2026.
+- `parciales/`: enunciados de parciales de árboles y heap, tiempo de ejecución y grafos, de 2022 a 2026. En las fotos se taparon los datos personales y las resoluciones.
 - `libroyrecursos/`: libro de la cátedra, sinopsis de estructuras y resumen de matemática.
 
 ## Temas
