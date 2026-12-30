@@ -7,11 +7,11 @@ Material de estudio y resolución de los trabajos prácticos de Algoritmos y Est
 - `teoria/`: material de las clases teóricas.
 - `practica/tp1` a `tp5/`: enunciados y resoluciones: listas, árboles binarios y generales, análisis de algoritmos y grafos.
 - `practica/ejercitacion-teorica/`: ejercitación de análisis de algoritmos, árboles, heap y grafos.
-- `practica/src-ayed/`: proyectos de Eclipse con el código de las prácticas, uno por cursada (el más reciente es `ayed-2026`).
+- `practica/src-ayed/`: proyecto de Eclipse con las resoluciones de las prácticas, ordenadas por trabajo práctico y ejercicio.
 - `practica/ejercicios-resueltos`: ejercicios de grafos y árboles resueltos en Java.
-- `resumenes/`: apuntes propios de la materia.
+- `resumenes/`: apuntes propios de la materia, más una guía de árboles y un checklist de grafos armados con ayuda de Claude.
 - `parciales/`: enunciados de parciales de grafos, de 2022 a 2026.
-- `libroyrecursos/`: libro de la cátedra y sinopsis de estructuras.
+- `libroyrecursos/`: libro de la cátedra, sinopsis de estructuras y resumen de matemática.
 
 ## Temas
 
